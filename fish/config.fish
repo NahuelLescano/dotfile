@@ -4,10 +4,14 @@ if not set -q fish_user_paths
     set -U fish_user_paths $HOME/.bin $HOME/.local/bin /var/lib/flatpak/exports/bin/ $HOME/.config/emacs
 end
 
+# opencode
+fish_add_path /home/nahuel/.opencode/bin
+
 fish_vi_key_bindings                        # set vi mode
 set fish_greeting                           # Supresses fish's intro message
 set TERM "xterm-256color"                   # Sets the terminal type
 set EDITOR "nvim"                           # $EDITOR use nvim in terminal
+set VISUAL "nvim"                           # $VISUAL use nvim in terminal
 
 ## Set nvim as manpager
 set -x MANPAGER "nvim +Man!"
@@ -55,3 +59,7 @@ if command -sq zoxide
 else
     echo 'zoxide: command not found, please install it from https://github.com/ajeetdsouza/zoxide'
 end
+
+# java
+set -gx JAVA_HOME /usr/lib/jvm/java-27-openjdk
+set -gx PATH $JAVA_HOME/bin $PATH

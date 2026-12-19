@@ -126,5 +126,3 @@ alias log='git log --pretty=format:'"%h - %an, %ar: %s"''
 ## Startship prompt
 eval "$(starship init bash)"
 
-. "$HOME/.cargo/env"
-

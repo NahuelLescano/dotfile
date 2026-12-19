@@ -642,8 +642,10 @@ client.connect_signal("mouse::enter", function(c)
 end)
 
 -- Autostart Applications
-awful.spawn.with_shell("nitrogen --restore &")
+-- Wallpaper con feh (nitrogen no está en los repos de CachyOS).
+-- Cambiá beautiful.wallpaper por la ruta de tu imagen si querés otra.
+awful.spawn.with_shell("feh --bg-fill " .. beautiful.wallpaper .. " &")
 awful.spawn.with_shell("nm-applet")
 awful.spawn.with_shell("killall volumeicon && volumeicon &")
-awful.spawn.with_shell("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
+awful.spawn.with_shell("/usr/lib/polkit-kde-authentication-agent-1")
 awful.spawn.with_shell("emacs --daemon &")
